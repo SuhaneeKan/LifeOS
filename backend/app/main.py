@@ -2,6 +2,7 @@ from fastapi import FastAPI
 
 from backend.app.api.tasks import router as task_router
 from backend.app.database.database import Base, engine
+from backend.app.api import ai
 
 Base.metadata.create_all(bind=engine)
 
@@ -11,6 +12,7 @@ app = FastAPI(
 )
 
 app.include_router(task_router)
+app.include_router(ai.router)
 
 
 @app.get("/")
