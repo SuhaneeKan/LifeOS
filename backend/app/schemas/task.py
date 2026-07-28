@@ -10,6 +10,18 @@ class TaskCreate(BaseModel):
     priority: str = "Medium"
     category: str = "General"
 
+from pydantic import BaseModel
+from typing import Optional
+
+
+class TaskUpdate(BaseModel):
+    title: Optional[str] = None
+    description: Optional[str] = None
+    priority: Optional[str] = None
+    category: Optional[str] = None
+    status: Optional[str] = None
+    completed: Optional[bool] = None
+
 
 class TaskResponse(BaseModel):
     id: int
