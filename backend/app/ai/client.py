@@ -1,6 +1,7 @@
 from openai import OpenAI
 
 from backend.app.core.config import settings
+from backend.app.ai.prompts import SYSTEM_PROMPT
 
 
 class AIClient:
@@ -16,10 +17,7 @@ class AIClient:
             messages=[
                 {
                     "role": "system",
-                    "content": (
-                        "You are LifeOS, an intelligent executive assistant. "
-                        "Be concise, helpful, and professional."
-                    ),
+                    "content": SYSTEM_PROMPT,
                 },
                 {
                     "role": "user",
@@ -28,4 +26,15 @@ class AIClient:
             ],
         )
 
-        return response.choices[0].message.content
+        content = response.choices[0].message.content
+
+        print("\n" + "=" * 70)
+        print("USER INPUT:")
+        print(message)
+        print("=" * 70)
+
+        print("\nRAW LLM RESPONSE:")
+        print(content)
+        print("=" * 70 + "\n")
+
+        return content
