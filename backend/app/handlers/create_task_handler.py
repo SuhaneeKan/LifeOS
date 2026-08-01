@@ -54,7 +54,6 @@ class CreateTaskHandler:
                 "notes": created_task.notes,
 
                 "status": created_task.status,
-                "completed": created_task.completed,
 
                 "created_at": str(created_task.created_at),
                 "updated_at": str(created_task.updated_at) if created_task.updated_at else None,

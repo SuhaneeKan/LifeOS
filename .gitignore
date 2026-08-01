@@ -1,17 +1,17 @@
 # Python
-__pycache__/
-*.py[cod]
-*.pyo
-
-# Virtual Environment
 .venv/
 venv/
-
-# Database
-*.db
+__pycache__/
+*.py[cod]
 *.sqlite3
 
-# Environment Variables
+# Node
+node_modules/
+frontend/node_modules/
+dist/
+build/
+
+# Environment
 .env
 
 # IDE

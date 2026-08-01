@@ -14,6 +14,7 @@ class AIService:
         ai_response = client.chat(message)
 
         parsed = AIParser.parse(ai_response)
+        print(parsed)
 
         print("\n" + "=" * 70)
         print("PARSED AI JSON")
