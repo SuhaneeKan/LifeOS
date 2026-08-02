@@ -1,35 +1,29 @@
 import TaskCard from "@/features/tasks/components/TaskCard";
-
-type Task = {
-  id: number;
-  title: string;
-  priority: string;
-  due_time?: string | null;
-  status?: string;
-};
+import type { Task } from "@/features/tasks/types/task";
 
 type InfoCardProps = {
   title: string;
   icon: string;
   tasks: Task[];
+  onTaskClick: (task: Task) => void;
 };
 
 export default function InfoCard({
   title,
   icon,
   tasks,
+  onTaskClick,
 }: InfoCardProps) {
   return (
     <div className="rounded-3xl bg-white p-6 shadow-lg">
-      {/* Header */}
 
       <div className="mb-5 flex items-center gap-3">
         <span className="text-3xl">{icon}</span>
 
-        <h2 className="text-xl font-bold">{title}</h2>
+        <h2 className="text-xl font-bold">
+          {title}
+        </h2>
       </div>
-
-      {/* Body */}
 
       {tasks.length === 0 ? (
         <p className="text-gray-500">
@@ -41,7 +35,7 @@ export default function InfoCard({
             <TaskCard
               key={task.id}
               task={task}
-              onClick={() => console.log(task)}
+              onClick={() => onTaskClick(task)}
             />
           ))}
         </div>

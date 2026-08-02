@@ -1,10 +1,4 @@
-type Task = {
-  id: number;
-  title: string;
-  priority: string;
-  due_time?: string | null;
-  status: string;
-};
+import type { Task } from "../types/task";
 
 type Props = {
   task: Task;
