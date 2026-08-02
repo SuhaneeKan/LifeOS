@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from backend.app.api.tasks import router as task_router
 from backend.app.api import ai
+from backend.app.api import ai_update
 from backend.app.database.database import Base, engine
 
 Base.metadata.create_all(bind=engine)
@@ -33,6 +34,7 @@ app.add_middleware(
 
 app.include_router(task_router)
 app.include_router(ai.router)
+app.include_router(ai_update.router)
 
 # ----------------------------
 # Health
