@@ -24,21 +24,32 @@ export default function TaskDetailsDrawer({
     setEditedTask(task);
   }, [task]);
 
-  async function handleSave() {
-    if (!editedTask) return;
+async function handleSave() {
+  console.log("🔥 Save clicked");
+  console.log("task:", task);
+  console.log("editedTask:", editedTask);
 
-    updateTask.mutate(
-      {
-        id: editedTask.id,
-        task: editedTask,
-      },
-      {
-        onSuccess: () => {
-          onClose();
-        },
-      }
-    );
+  if (!editedTask || !task) {
+    console.log("❌ Missing task or editedTask");
+    return;
   }
+
+  updateTask.mutate(
+    {
+      currentTask: task,
+      editedTask: editedTask,
+    },
+    {
+      onSuccess: () => {
+        console.log("✅ Success");
+        onClose();
+      },
+      onError: (error) => {
+        console.error("❌ Mutation failed", error);
+      },
+    }
+  );
+}
   function handleDelete() {
   if (!editedTask) return;
 

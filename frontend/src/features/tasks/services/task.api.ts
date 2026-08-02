@@ -32,8 +32,20 @@ export const TaskAPI = {
     const res = await api.patch(`/tasks/${id}`, task);
     return res.data;
   },
+  async aiUpdate(
+    currentTask: Task,
+    editedTask: Task,
+  ): Promise<Task> {
+    const res = await api.post("/ai/update-task", {
+      current_task: currentTask,
+      edited_task: editedTask,
+    });
+
+    return res.data.data;
+  },
 
   async delete(id: number): Promise<void> {
     await api.delete(`/tasks/${id}`);
   },
 };
+console.log("TaskAPI =", TaskAPI);

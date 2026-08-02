@@ -29,12 +29,16 @@ export function useUpdateTask() {
 
   return useMutation({
     mutationFn: ({
-      id,
-      task,
+      currentTask,
+      editedTask,
     }: {
-      id: number;
-      task: Partial<Task>;
-    }) => TaskAPI.update(id, task),
+      currentTask: Task;
+      editedTask: Task;
+    }) =>
+      TaskAPI.aiUpdate(
+        currentTask,
+        editedTask,
+      ),
 
     onSuccess: () => {
       queryClient.invalidateQueries({
